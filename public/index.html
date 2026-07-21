@@ -630,6 +630,9 @@
         </form>
       </div>
     </div>
+    <div class="quiz-footer-nav">
+      <button class="back-link" id="capture-back" type="button">&larr; Back</button>
+    </div>
     <p class="tagline-footer">Energy is revenue. Focus is profit.</p>
   </section>
 
@@ -772,7 +775,9 @@
   };
 
   var BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/SSKEKGUBLIw7Qt1oNWt5';
-  var NEWSLETTER_URL = '[NEWSLETTER_URL]';
+  // Keith: paste your newsletter signup URL here. Until this is a real https:// link,
+  // the secondary CTA on the result page stays hidden rather than shipping a dead link.
+  var NEWSLETTER_URL = '';
 
   var state = {
     qIndex: 0,
@@ -821,6 +826,7 @@
       state.shuffled[idx] = shuffle(q.answers);
     }
     var answers = state.shuffled[idx];
+    var savedAnswer = state.userAnswers[idx];
 
     $('#quiz-progress-label').textContent = 'Question ' + (idx + 1) + ' of ' + QUESTIONS.length;
     $('#quiz-progress-fill').style.width = ((idx / QUESTIONS.length) * 100) + '%';
@@ -835,10 +841,20 @@
       btn.type = 'button';
       btn.className = 'answer-card';
       btn.textContent = ans.text;
+      btn.setAttribute('aria-pressed', 'false');
+      if (savedAnswer && savedAnswer.score === ans.score) {
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
       btn.addEventListener('click', function () {
         if (container.classList.contains('locked')) return;
         container.classList.add('locked');
+        $all('.answer-card', container).forEach(function (b) {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
         setTimeout(function () {
           selectAnswer(q.axis, ans.score);
         }, 250);
@@ -864,6 +880,12 @@
       return;
     }
     state.qIndex--;
+    renderQuestion();
+  }
+
+  function goBackFromCapture() {
+    state.qIndex = QUESTIONS.length - 1;
+    showScreen('quiz');
     renderQuestion();
   }
 
@@ -1000,6 +1022,10 @@
     var content = STATE_CONTENT[stateKey];
     var root = $('#result-content');
 
+    var newsletterLink = /^https?:\/\//.test(NEWSLETTER_URL)
+      ? '<a class="secondary-cta" href="' + NEWSLETTER_URL + '">Not ready to talk? Join The Capacity Gap, Keith’s newsletter for founders whose ideas outpace their execution.</a>'
+      : '';
+
     root.innerHTML =
       '<div class="result-band">' +
         '<p class="eyebrow">' + (firstName ? escapeHtml(firstName) + ', your result' : 'Your Result') + '</p>' +
@@ -1016,7 +1042,7 @@
         '</div>' +
         '<a class="btn btn-orange btn-large" href="' + BOOKING_URL + '" target="_blank" rel="noopener">' + content.button + '</a>' +
         '<p class="microcopy">Free. 30 minutes. Yours for taking the quiz.</p>' +
-        '<a class="secondary-cta" href="' + NEWSLETTER_URL + '">Not ready to talk? Join The Capacity Gap, Keith’s newsletter for founders whose ideas outpace their execution.</a>' +
+        newsletterLink +
       '</div>';
 
     renderQuadrantInto('result-quadrant', stateKey);
@@ -1029,7 +1055,15 @@
       btn.addEventListener('click', startQuiz);
     });
     $('#quiz-back').addEventListener('click', goBack);
+    $('#capture-back').addEventListener('click', goBackFromCapture);
     $('#capture-form').addEventListener('submit', handleCaptureSubmit);
+
+    $('#capture-firstname').addEventListener('input', function (e) {
+      if (e.target.value.trim().length > 0) setFieldError('field-firstname', false);
+    });
+    $('#capture-email').addEventListener('input', function (e) {
+      if (isValidEmail(e.target.value.trim())) setFieldError('field-email', false);
+    });
 
     renderQuadrantInto('hero-quadrant-preview', null);
     renderQuadrantInto('states-quadrant-teaser', null);
