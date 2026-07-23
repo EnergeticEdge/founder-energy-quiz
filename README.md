@@ -25,7 +25,7 @@ Requires Node 18+ (uses the built-in `fetch`).
 - `BEEHIIV_API_KEY` — Beehiiv API key (Bearer token).
 - `BEEHIIV_PUBLICATION_ID` — the Beehiiv publication ID to subscribe people to.
 
-If these are missing, `/api/subscribe` fails silently (logs server-side, still returns 200) so the quiz result is never blocked.
+If these are missing, or the request to Beehiiv fails, `/api/subscribe` logs the error server-side and returns an error status. The frontend never waits on this response, so the quiz result is never blocked.
 
 ## Beehiiv setup (done separately, not by this code)
 
@@ -42,4 +42,12 @@ In Beehiiv, create two custom fields: `first_name` and `quiz_state` (values: `fo
 
 ## Editing copy
 
-Questions, answers, State copy and links all live in the `<script>` block at the bottom of `public/index.html` in the `QUESTIONS` and `STATE_CONTENT` objects, plus the `BOOKING_URL` and `NEWSLETTER_URL` constants near the top of the script.
+Questions, answers, State copy and links all live in the `<script>` block at the bottom of `public/index.html` in the `QUESTIONS` and `STATE_CONTENT` objects, plus the `BOOKING_URL` constant near the top of the script.
+
+## Before going live
+
+- Add the real logo file to `public/assets/logo.png` (or `.svg`), then uncomment the `.logo-tile` markup in the header and footer (currently commented out, wordmark-only in the meantime).
+- Add the four state videos into the result-page video slots (`<!-- VSL: state video embed -->` in `renderResult`) and they'll appear directly above the booking CTA.
+- Add a 1200x630 `og:image` for link previews, then uncomment the `og:image` meta tag in `<head>`.
+- In Beehiiv, create the `first_name` and `quiz_state` custom fields and the four state automations.
+- Enable the testimonials section on the landing page once real quotes exist (currently commented out).

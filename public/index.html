@@ -5,19 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Founder Energy Quiz | The Energetic Edge</title>
 <meta name="description" content="Take the free Founder Energy Quiz. 16 questions, 3 minutes, and you'll know exactly which of the four founder States you're running your business from.">
+
+<meta property="og:title" content="The Founder Energy Quiz | The Energetic Edge">
+<meta property="og:description" content="Take the free Founder Energy Quiz. 16 questions, 3 minutes, and you'll know exactly which of the four founder States you're running your business from.">
+<meta property="og:type" content="website">
+<!-- OG IMAGE: add a 1200x630 share image, then uncomment the line below.
+<meta property="og:image" content="/assets/og-image.png">
+-->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Founder Energy Quiz | The Energetic Edge">
+<meta name="twitter:description" content="Take the free Founder Energy Quiz. 16 questions, 3 minutes, and you'll know exactly which of the four founder States you're running your business from.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --navy: #0b3a6a;
     --navy-dark: #061a30;
     --orange: #ff6a00;
     --white: #ffffff;
-    --ink: rgba(255,255,255,0.92);
-    --ink-muted: rgba(255,255,255,0.62);
-    --ink-faint: rgba(255,255,255,0.38);
-    --card: rgba(255,255,255,0.05);
+    --ink: #dbe6f4;
+    --muted: #9db2cc;
     --card-border: rgba(255,255,255,0.10);
   }
 
@@ -42,6 +53,13 @@
     line-height: 1.05;
     margin: 0;
     font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p, .body-copy {
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
   }
 
   .eyebrow {
@@ -54,17 +72,27 @@
     margin: 0 0 14px;
   }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 640px; margin: 0 auto; padding: 0 24px; }
 
-  .narrow {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 24px;
+  /* Brand mark */
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-tile {
+    width: 44px; height: 44px;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
+  .logo-tile img { max-width: 100%; max-height: 100%; }
+  .wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .wordmark .accent { color: var(--orange); }
 
   /* Buttons */
   .btn {
@@ -85,19 +113,11 @@
     box-shadow: 0 8px 24px rgba(255,106,0,0.28);
   }
   .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,106,0,0.36); }
-  .btn-navy {
-    background: var(--navy-dark);
-    color: var(--white);
-  }
+  .btn-navy { background: var(--navy-dark); color: var(--white); }
   .btn-navy:hover { transform: translateY(-2px); }
   .btn-large { width: 100%; max-width: 420px; padding: 20px 36px; font-size: 1.05rem; }
-  .btn-block { display: block; width: 100%; }
 
-  .microcopy {
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-    margin-top: 12px;
-  }
+  .microcopy { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
 
   /* Screens (SPA sections) */
   .screen { display: none; opacity: 0; transition: opacity 200ms ease; }
@@ -106,7 +126,7 @@
   .tagline-footer {
     text-align: center;
     font-size: 0.85rem;
-    color: var(--ink-faint);
+    color: var(--muted);
     letter-spacing: 0.5px;
     padding: 40px 24px 32px;
   }
@@ -114,163 +134,91 @@
   /* ---------------- LANDING ---------------- */
   #screen-landing { background: var(--navy-dark); }
 
-  .hero {
-    padding: 72px 0 56px;
-    text-align: center;
-  }
+  .site-header { padding: 28px 0 0; }
+
+  .hero { padding: 40px 0 64px; text-align: center; }
   .hero-headline {
-    font-size: clamp(2.1rem, 7vw, 3.6rem);
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
     max-width: 900px;
-    margin: 0 auto 22px;
+    margin: 24px auto 22px;
   }
+  .hero-headline .accent { color: var(--orange); }
   .hero-sub {
     max-width: 620px;
     margin: 0 auto 32px;
     font-size: 1.08rem;
-    color: var(--ink-muted);
-  }
-  .hero-visual {
-    margin-top: 56px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: center;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-photo {
-    background: var(--navy);
-    border-radius: 16px;
-    aspect-ratio: 4/5;
-    max-width: 320px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-    border: 1px solid var(--card-border);
-  }
-  .hero-quadrant-preview {
-    max-width: 340px;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 860px) {
-    .hero-visual { grid-template-columns: 1fr 1fr; text-align: left; }
-    .hero-photo { margin: 0; }
-    .hero-quadrant-preview { margin: 0; max-width: 100%; }
+    color: var(--muted);
   }
 
   section { padding: 72px 0; }
 
-  /* How it works */
-  .how-it-works { background: var(--navy); }
-  .how-list { list-style: none; margin: 32px 0 0; padding: 0; max-width: 720px; }
-  .how-list li {
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 22px;
-    font-size: 1.05rem;
-  }
-  .how-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 9px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--orange);
-  }
-
-  /* Four states teaser */
-  .states-teaser { text-align: center; }
-  .states-teaser h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); max-width: 780px; margin: 0 auto 48px; }
-  .quadrant-teaser-wrap { max-width: 420px; margin: 0 auto 40px; }
-  .states-hooks {
+  /* What you'll discover */
+  .discover { background: var(--navy); text-align: center; }
+  .discover h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); max-width: 700px; margin: 0 auto 48px; }
+  .discover-list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 32px;
     max-width: 760px;
     margin: 0 auto 40px;
     text-align: left;
   }
   @media (min-width: 700px) {
-    .states-hooks { grid-template-columns: 1fr 1fr; }
+    .discover-list { grid-template-columns: 1fr 1fr; }
   }
-  .state-hook {
-    background: var(--card);
+  .discover-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .discover-item h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .discover-item p { color: var(--muted); font-size: 1rem; margin: 0; }
+
+  /* Four states teaser */
+  .states-teaser { text-align: center; }
+  .states-teaser h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); max-width: 780px; margin: 0 auto 48px; }
+  .quadrant-teaser-wrap { max-width: 420px; margin: 0 auto 40px; }
+
+  .states-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    text-align: left;
+  }
+  .state-card {
+    background: var(--navy);
     border: 1px solid var(--card-border);
     border-radius: 14px;
-    padding: 20px 22px;
+    padding: 18px 18px;
   }
-  .state-hook .state-name {
+  .state-card .state-name {
     font-family: 'Bebas Neue', sans-serif;
     color: var(--orange);
     font-size: 1.15rem;
     letter-spacing: 1px;
     margin-bottom: 6px;
   }
-  .state-hook p { margin: 0; color: var(--ink-muted); font-size: 0.96rem; }
-  .teaser-note { color: var(--ink-muted); font-size: 1rem; margin-bottom: 32px; }
+  .state-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-  /* Bio */
-  .bio { background: var(--navy); }
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-    align-items: center;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  @media (min-width: 700px) {
-    .bio-grid { grid-template-columns: 200px 1fr; }
-  }
-  .bio-photo {
-    background: var(--navy-dark);
-    border-radius: 16px;
-    aspect-ratio: 1/1;
-    max-width: 200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ink-faint);
-    font-size: 0.8rem;
-    border: 1px solid var(--card-border);
-  }
-  .bio-text { font-size: 1.05rem; color: var(--ink-muted); }
-  .bio-text strong { color: var(--white); }
+  .teaser-note { color: var(--muted); font-size: 1rem; margin-bottom: 32px; }
 
   /* Testimonials (structural only, hidden until real quotes exist) */
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  @media (min-width: 700px) {
-    .testimonials-grid { grid-template-columns: 1fr 1fr; }
-  }
+  .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 700px) { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
   .testimonial-card {
-    background: var(--card);
+    background: var(--navy);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 28px;
   }
-  .testimonial-photo {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: var(--navy); margin-bottom: 16px;
-  }
+  .testimonial-photo { width: 48px; height: 48px; border-radius: 50%; background: var(--navy-dark); margin-bottom: 16px; }
 
   /* Final CTA band */
-  .cta-band {
-    background: var(--orange);
-    color: var(--navy-dark);
-    text-align: center;
-  }
+  .cta-band { background: var(--orange); color: var(--navy-dark); text-align: center; }
   .cta-band h2 { color: var(--navy-dark); font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 18px; }
   .cta-band .microcopy { color: rgba(6,26,48,0.72); }
 
@@ -281,18 +229,12 @@
     padding: 56px 24px 40px;
     border-top: 1px solid var(--card-border);
   }
-  .wordmark {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 2px;
-    color: var(--white);
-    margin-bottom: 10px;
-  }
-  .footer-tagline { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 22px; }
+  .site-footer .brand { justify-content: center; margin-bottom: 14px; }
+  .footer-tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
   .social-links { display: flex; justify-content: center; gap: 22px; }
   .social-links a {
     text-decoration: none;
-    color: var(--ink-muted);
+    color: var(--muted);
     font-size: 0.85rem;
     letter-spacing: 0.5px;
     border-bottom: 1px solid transparent;
@@ -301,164 +243,128 @@
   .social-links a:hover { color: var(--orange); border-color: var(--orange); }
 
   /* ---------------- QUIZ ---------------- */
-  #screen-quiz { min-height: 100vh; flex-direction: column; background: var(--navy-dark); }
-  #screen-quiz.active { display: flex; }
-  .quiz-topbar { padding: 24px 24px 0; max-width: 640px; margin: 0 auto; width: 100%; }
-  .progress-track {
-    width: 100%;
-    height: 6px;
-    background: var(--navy);
-    border-radius: 999px;
+  #screen-quiz {
+    background: var(--navy-dark);
+  }
+  #screen-quiz.active {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
     overflow: hidden;
   }
-  .progress-fill {
-    height: 100%;
-    background: var(--orange);
-    width: 0%;
-    transition: width 250ms ease;
-    border-radius: 999px;
-  }
-  .progress-label {
-    margin-top: 10px;
-    font-size: 0.82rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
+  .quiz-topbar { flex-shrink: 0; padding: clamp(16px,4vh,24px) 24px 0; max-width: 640px; margin: 0 auto; width: 100%; }
+  .progress-track { width: 100%; height: 6px; background: var(--navy); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--orange); width: 0%; transition: width 250ms ease; border-radius: 999px; }
+  .progress-label { margin-top: 10px; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 
   .quiz-body {
     flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
-    padding: 32px 0;
+    padding: clamp(12px,2vh,32px) 0;
+    overflow: hidden;
   }
-  .quiz-card {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 24px;
-    width: 100%;
-  }
-  .quiz-question {
-    font-size: clamp(1.4rem, 4.2vw, 1.9rem);
-    margin-bottom: 32px;
-  }
-  .answer-list {
-    display: grid;
-    gap: 14px;
-  }
+  .quiz-card { max-width: 640px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .quiz-question { font-size: clamp(1.15rem, 4vw, 1.9rem); margin-bottom: clamp(16px,3vh,32px); }
+  .answer-list { display: grid; gap: clamp(8px,1.5vh,14px); }
   .answer-card {
     text-align: left;
-    background: var(--card);
+    background: var(--navy);
     border: 1px solid var(--card-border);
     border-radius: 14px;
-    padding: 18px 20px;
+    padding: clamp(12px,2vh,18px) 20px;
     color: var(--ink);
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
     cursor: pointer;
     transition: border-color 200ms ease, background 200ms ease, transform 200ms ease;
   }
   .answer-card:hover { border-color: rgba(255,106,0,0.5); transform: translateY(-1px); }
-  .answer-card.selected {
-    background: rgba(255,106,0,0.16);
-    border-color: var(--orange);
-  }
+  .answer-card.selected { background: rgba(255,106,0,0.16); border-color: var(--orange); }
 
-  .quiz-footer-nav {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 24px;
-    width: 100%;
-  }
-  .back-link {
-    background: none;
-    border: none;
-    color: var(--ink-muted);
-    font-size: 0.9rem;
-    cursor: pointer;
-    padding: 8px 0;
-  }
+  .quiz-footer-nav { flex-shrink: 0; max-width: 640px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .back-link { background: none; border: none; color: var(--muted); font-size: 0.9rem; cursor: pointer; padding: 8px 0; }
   .back-link:hover { color: var(--orange); }
 
-  /* ---------------- CAPTURE ---------------- */
-  #screen-capture { min-height: 100vh; flex-direction: column; background: var(--navy-dark); }
-  #screen-capture.active { display: flex; }
-  .capture-body {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding: 32px 0;
+  #screen-quiz .tagline-footer { flex-shrink: 0; padding: 16px 24px 20px; }
+
+  @media (max-height: 700px) {
+    #screen-quiz .tagline-footer { display: none; }
+    .quiz-topbar { padding-top: 12px; }
+    .quiz-body { padding: 8px 0; }
   }
+
+  /* ---------------- CAPTURE ---------------- */
+  #screen-capture { background: var(--navy-dark); }
+  #screen-capture.active { display: flex; flex-direction: column; min-height: 100vh; }
+  .capture-body { flex: 1; display: flex; align-items: center; padding: 32px 0; }
   .capture-card { max-width: 480px; margin: 0 auto; padding: 0 24px; width: 100%; text-align: center; }
   .capture-card h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin-bottom: 14px; }
-  .capture-card .sub { color: var(--ink-muted); margin-bottom: 32px; }
+  .capture-card .sub { color: var(--muted); margin-bottom: 32px; }
   .field { margin-bottom: 18px; text-align: left; }
   .field label {
-    display: block;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
+    display: block; font-size: 0.82rem; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--muted); margin-bottom: 8px;
   }
   .field input {
-    width: 100%;
-    padding: 15px 16px;
-    border-radius: 10px;
-    border: 1px solid var(--card-border);
-    background: var(--card);
-    color: var(--white);
-    font-size: 1rem;
-    font-family: inherit;
-    outline: none;
-    transition: border-color 200ms ease;
+    width: 100%; padding: 15px 16px; border-radius: 10px;
+    border: 1px solid var(--card-border); background: var(--navy);
+    color: var(--white); font-size: 1rem; font-family: inherit;
+    outline: none; transition: border-color 200ms ease;
   }
   .field input:focus { border-color: var(--orange); }
   .field input.invalid { border-color: var(--orange); }
-  .field-error {
-    display: none;
-    color: var(--orange);
-    font-size: 0.8rem;
-    margin-top: 6px;
-  }
+  .field-error { display: none; color: var(--orange); font-size: 0.8rem; margin-top: 6px; }
   .field.has-error .field-error { display: block; }
+
+  .consent-field { text-align: left; margin-bottom: 26px; }
+  .consent-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .consent-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background: var(--navy);
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 200ms ease, background 200ms ease;
+  }
+  .consent-row input[type="checkbox"]:checked {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .consent-row input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 7px; top: 3px;
+    width: 5px; height: 10px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .consent-row .consent-text { font-size: 0.85rem; color: var(--muted); }
+  .consent-field.has-error .consent-row input[type="checkbox"] { border-color: var(--orange); }
+  .consent-field .field-error { margin-top: 8px; margin-left: 34px; }
 
   /* ---------------- RESULT ---------------- */
   #screen-result { background: var(--navy-dark); }
-  .result-band {
-    background: var(--navy);
-    padding: 64px 24px 40px;
+  .result-confirm {
     text-align: center;
+    padding: 20px 24px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
   }
-  .result-state {
-    font-size: clamp(3rem, 16vw, 6rem);
-    color: var(--white);
-  }
+  .result-band { background: var(--navy); padding: 40px 24px 40px; text-align: center; }
+  .result-state { font-size: clamp(3rem, 16vw, 6rem); color: var(--white); }
   .result-body { max-width: 620px; margin: 0 auto; padding: 40px 24px 0; text-align: center; }
   .transition-line { color: var(--orange); font-weight: 700; letter-spacing: 0.5px; margin-bottom: 18px; }
   .result-headline { font-size: clamp(1.6rem, 5.5vw, 2.3rem); margin-bottom: 32px; }
   .quadrant-wrap { max-width: 360px; margin: 0 auto 32px; }
-  .result-description { color: var(--ink-muted); font-size: 1.05rem; text-align: left; margin-bottom: 36px; }
-  .video-placeholder {
-    aspect-ratio: 16/9;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .video-placeholder-inner { color: var(--ink-faint); font-size: 0.9rem; }
+  .result-description { color: var(--muted); font-size: 1.05rem; text-align: left; margin-bottom: 36px; }
   .result-body .btn-large { margin: 0 auto; }
-  .secondary-cta {
-    display: block;
-    margin-top: 28px;
-    color: var(--ink-muted);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .secondary-cta:hover { color: var(--orange); }
 
   /* Quadrant SVG shared styling */
   .quad-svg { width: 100%; height: auto; display: block; }
@@ -477,6 +383,15 @@
   <!-- ======================= SCREEN 1: LANDING ======================= -->
   <section id="screen-landing" class="screen active">
 
+    <div class="site-header container">
+      <div class="brand">
+        <!-- LOGO SLOT: once public/assets/logo.png exists, replace this comment with:
+        <div class="logo-tile"><img src="/assets/logo.png" alt="The Energetic Edge"></div>
+        -->
+        <span class="wordmark">THE ENERGETIC <span class="accent">EDGE</span></span>
+      </div>
+    </div>
+
     <!-- Hero -->
     <div class="hero container">
       <p class="eyebrow">The Founder Energy Quiz</p>
@@ -485,26 +400,31 @@
         1. "Are you frustrated with how inconsistent you are in your business?"
         2. "Are you ready to find out where your energy is actually going?"
       -->
-      <h1 class="hero-headline" id="hero-headline">Are you frustrated that you're always on but never ahead?</h1>
+      <h1 class="hero-headline" id="hero-headline">Are you <span class="accent">frustrated</span> that you're <span class="accent">always on</span> but <span class="accent">never ahead</span>?</h1>
       <p class="hero-sub">Take the free Founder Energy Quiz. 16 questions, 3 minutes, and you'll know exactly which of the four founder States you're running your business from, and the first thing to change.</p>
-      <button class="btn btn-orange cta-start" type="button">Get My Result</button>
+      <button class="btn btn-orange cta-start" type="button">Take Quiz</button>
       <p class="microcopy">Free. 3 minutes. Specific to you.</p>
-
-      <div class="hero-visual">
-        <div class="hero-photo"><!-- HERO IMAGE: KEITH -->Photo of Keith</div>
-        <div class="hero-quadrant-preview" id="hero-quadrant-preview"></div>
-      </div>
     </div>
 
-    <!-- How it works -->
-    <div class="how-it-works">
+    <!-- What you'll discover -->
+    <div class="discover">
       <div class="container">
-        <p class="eyebrow">How It Works</p>
-        <ul class="how-list">
-          <li>Answer 16 quick questions about your energy and focus. Takes 3 minutes.</li>
-          <li>Get measured on the two axes that decide founder output: Energy and Focus.</li>
-          <li>Leave with your State on the Focus Energy Quadrant, a short video from Keith on what to do first, and a free 30-minute call if you want to go deeper.</li>
-        </ul>
+        <p class="eyebrow">What You'll Discover</p>
+        <h2>Two answers you've been guessing at.</h2>
+        <div class="discover-list">
+          <div class="discover-item">
+            <div class="num">01</div>
+            <h3>Your State</h3>
+            <p>Which of the four founder States you're running your business from, measured on the two axes that decide your output: focus and energy.</p>
+          </div>
+          <div class="discover-item">
+            <div class="num">02</div>
+            <h3>Your first move</h3>
+            <p>The one thing to change first in your State. Specific to your result, not generic advice.</p>
+          </div>
+        </div>
+        <button class="btn btn-orange cta-start" type="button">Take Quiz</button>
+        <p class="microcopy">16 questions. No right answers, just honest ones.</p>
       </div>
     </div>
 
@@ -513,42 +433,32 @@
       <div class="container">
         <h2>Every founder is running their business from one of four States.</h2>
         <div class="quadrant-teaser-wrap" id="states-quadrant-teaser"></div>
-        <p class="teaser-note">Most founders guess wrong about which one they're in.</p>
-        <div class="states-hooks">
-          <div class="state-hook">
-            <div class="state-name">Fog</div>
-            <p>Low energy, low focus. Everything feels heavy and nothing feels clear.</p>
-          </div>
-          <div class="state-hook">
+
+        <div class="states-grid">
+          <div class="state-card">
             <div class="state-name">Frantic</div>
-            <p>High energy, low focus. Moving fast, not necessarily forward.</p>
+            <p>Low focus, high energy. Moving fast, not necessarily forward.</p>
           </div>
-          <div class="state-hook">
+          <div class="state-card">
+            <div class="state-name">Edge</div>
+            <p>High focus, high energy. Energised, decisive, grounded, engaged. Few founders score here.</p>
+          </div>
+          <div class="state-card">
+            <div class="state-name">Fog</div>
+            <p>Low focus, low energy. Everything feels heavy and nothing feels clear.</p>
+          </div>
+          <div class="state-card">
             <div class="state-name">Blocked</div>
             <p>High focus, low energy. You know exactly what to do. You just can't get to it.</p>
           </div>
-          <div class="state-hook">
-            <div class="state-name">Edge</div>
-            <p>High energy, high focus. Energised, decisive, grounded, engaged. Few founders score here.</p>
-          </div>
         </div>
+
+        <p class="teaser-note">Most founders guess wrong about which one they're in.</p>
         <button class="btn btn-orange cta-start" type="button">Find Out Which One I'm In</button>
       </div>
     </div>
 
-    <!-- Bio -->
-    <div class="bio">
-      <div class="container">
-        <div class="bio-grid">
-          <div class="bio-photo"><!-- BIO IMAGE: KEITH -->Photo of Keith</div>
-          <div class="bio-text">
-            <p><strong>I'm Keith West.</strong> I spent years running flat out in the construction industry, so I know exactly what it costs to be the engine and the bottleneck of your own business. Now I work with founders on the two things that decide everything else: energy and focus.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Testimonials: enable when real quotes exist. Never use invented quotes. -->
+    <!-- TESTIMONIALS: enable when real quotes exist. Never use invented quotes. -->
     <!--
     <div class="testimonials">
       <div class="container">
@@ -556,13 +466,13 @@
         <div class="testimonials-grid">
           <div class="testimonial-card">
             <div class="testimonial-photo"></div>
-            <p>[REAL QUOTE ABOUT THE QUIZ OR WORKING WITH KEITH]</p>
-            <strong>[NAME]</strong>
+            <p>REAL QUOTE ABOUT THE QUIZ OR WORKING WITH KEITH</p>
+            <strong>NAME</strong>
           </div>
           <div class="testimonial-card">
             <div class="testimonial-photo"></div>
-            <p>[REAL QUOTE ABOUT THE QUIZ OR WORKING WITH KEITH]</p>
-            <strong>[NAME]</strong>
+            <p>REAL QUOTE ABOUT THE QUIZ OR WORKING WITH KEITH</p>
+            <strong>NAME</strong>
           </div>
         </div>
       </div>
@@ -580,7 +490,12 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <div class="wordmark">The Energetic Edge</div>
+      <div class="brand">
+        <!-- LOGO SLOT: once public/assets/logo.png exists, replace this comment with:
+        <div class="logo-tile"><img src="/assets/logo.png" alt="The Energetic Edge"></div>
+        -->
+        <span class="wordmark">THE ENERGETIC <span class="accent">EDGE</span></span>
+      </div>
       <p class="footer-tagline">Energy is revenue. Focus is profit.</p>
       <div class="social-links">
         <a href="https://www.linkedin.com/in/keith-west-3aa88b50/" target="_blank" rel="noopener">LinkedIn</a>
@@ -625,13 +540,16 @@
             <input type="email" id="capture-email" name="email" autocomplete="email" required>
             <p class="field-error">Please enter a valid email address.</p>
           </div>
+          <div class="consent-field" id="field-consent">
+            <label class="consent-row">
+              <input type="checkbox" id="capture-consent" name="consent" required>
+              <span class="consent-text">I'm happy to join The Capacity Gap, the free newsletter from The Energetic Edge, and receive emails specific to my State. Unsubscribe anytime.</span>
+            </label>
+            <p class="field-error">Please tick the box to continue.</p>
+          </div>
           <button class="btn btn-orange btn-large" type="submit">Show Me My Result</button>
-          <p class="microcopy">You'll also get a few short emails from Keith specific to your State. Unsubscribe anytime.</p>
         </form>
       </div>
-    </div>
-    <div class="quiz-footer-nav">
-      <button class="back-link" id="capture-back" type="button">&larr; Back</button>
     </div>
     <p class="tagline-footer">Energy is revenue. Focus is profit.</p>
   </section>
@@ -751,13 +669,13 @@
     fog: {
       label: 'FOG',
       headline: "You're in Fog. Your output has gone quiet.",
-      description: "Low energy, low focus. You're not lazy and you're not broken. You're depleted, and a depleted brain can't prioritise. Everything feels heavy and nothing feels clear, so you drift through days that used to take you half a morning. The clarity you're waiting for isn't coming back through more effort. It comes back when the system gets fuel first. That's the work, and it's very fixable.",
+      description: "Low focus, low energy. You're not lazy and you're not broken. You're depleted, and a depleted brain can't prioritise. Everything feels heavy and nothing feels clear, so you drift through days that used to take you half a morning. The clarity you're waiting for isn't coming back through more effort. It comes back when the system gets fuel first. That's the work, and it's very fixable.",
       button: 'Book a Clarity Call'
     },
     frantic: {
       label: 'FRANTIC',
       headline: "You're in Frantic. Everything feels urgent.",
-      description: "High energy, low focus. You've got fuel, but it's spraying in every direction. Popcorn brain. Twenty tabs open, phone always on, moving fast but not necessarily forward. Busy and productive are not the same thing, and right now the business is getting your motion, not your attention. The fix isn't more hours. It's pointing the energy you already have at fewer things.",
+      description: "Low focus, high energy. You've got fuel, but it's spraying in every direction. Popcorn brain. Twenty tabs open, phone always on, moving fast but not necessarily forward. Busy and productive are not the same thing, and right now the business is getting your motion, not your attention. The fix isn't more hours. It's pointing the energy you already have at fewer things.",
       button: 'Book a Focus Call'
     },
     blocked: {
@@ -775,9 +693,6 @@
   };
 
   var BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/SSKEKGUBLIw7Qt1oNWt5';
-  // Keith: paste your newsletter signup URL here. Until this is a real https:// link,
-  // the secondary CTA on the result page stays hidden rather than shipping a dead link.
-  var NEWSLETTER_URL = '';
 
   var state = {
     qIndex: 0,
@@ -912,7 +827,7 @@
     var field = $('#' + fieldId);
     field.classList.toggle('has-error', hasError);
     var input = $('input', field);
-    input.classList.toggle('invalid', hasError);
+    if (input) input.classList.toggle('invalid', hasError);
   }
 
   function isValidEmail(value) {
@@ -923,29 +838,32 @@
     e.preventDefault();
     var firstNameInput = $('#capture-firstname');
     var emailInput = $('#capture-email');
+    var consentInput = $('#capture-consent');
     var firstName = firstNameInput.value.trim();
     var email = emailInput.value.trim();
+    var consent = consentInput.checked;
 
     var firstNameValid = firstName.length > 0;
     var emailValid = isValidEmail(email);
     setFieldError('field-firstname', !firstNameValid);
     setFieldError('field-email', !emailValid);
-    if (!firstNameValid || !emailValid) return;
+    setFieldError('field-consent', !consent);
+    if (!firstNameValid || !emailValid || !consent) return;
 
     var result = computeResult();
-    submitToBackend(firstName, email, result.state);
+    submitToBackend(firstName, email, result.state, consent);
     renderResult(result.state, firstName);
     showScreen('result');
   }
 
-  function submitToBackend(firstName, email, stateKey) {
+  function submitToBackend(firstName, email, stateKey, consent) {
     var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timeout = controller ? setTimeout(function () { controller.abort(); }, 4000) : null;
 
     fetch('/api/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName: firstName, email: email, state: stateKey }),
+      body: JSON.stringify({ firstName: firstName, email: email, state: stateKey, consent: consent }),
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
       if (timeout) clearTimeout(timeout);
@@ -1022,13 +940,10 @@
     var content = STATE_CONTENT[stateKey];
     var root = $('#result-content');
 
-    var newsletterLink = /^https?:\/\//.test(NEWSLETTER_URL)
-      ? '<a class="secondary-cta" href="' + NEWSLETTER_URL + '">Not ready to talk? Join The Capacity Gap, Keith’s newsletter for founders whose ideas outpace their execution.</a>'
-      : '';
-
     root.innerHTML =
+      '<p class="result-confirm">Thanks, ' + escapeHtml(firstName) + '. Your result is below, and a copy is on its way to your inbox.</p>' +
       '<div class="result-band">' +
-        '<p class="eyebrow">' + (firstName ? escapeHtml(firstName) + ', your result' : 'Your Result') + '</p>' +
+        '<p class="eyebrow">' + escapeHtml(firstName) + ', your result</p>' +
         '<h1 class="result-state">' + content.label + '</h1>' +
       '</div>' +
       '<div class="result-body">' +
@@ -1036,13 +951,9 @@
         '<h2 class="result-headline">' + content.headline + '</h2>' +
         '<div class="quadrant-wrap" id="result-quadrant"></div>' +
         '<p class="result-description">' + content.description + '</p>' +
-        '<div class="video-placeholder">' +
-          '<!-- VSL EMBED: ' + content.label + ' -->' +
-          '<div class="video-placeholder-inner">Video from Keith coming soon</div>' +
-        '</div>' +
+        '<!-- VSL: state video embed. Add the embed here and it will sit directly above the booking CTA. -->' +
         '<a class="btn btn-orange btn-large" href="' + BOOKING_URL + '" target="_blank" rel="noopener">' + content.button + '</a>' +
         '<p class="microcopy">Free. 30 minutes. Yours for taking the quiz.</p>' +
-        newsletterLink +
       '</div>';
 
     renderQuadrantInto('result-quadrant', stateKey);
@@ -1055,7 +966,7 @@
       btn.addEventListener('click', startQuiz);
     });
     $('#quiz-back').addEventListener('click', goBack);
-    $('#capture-back').addEventListener('click', goBackFromCapture);
+    $('#capture-back') && $('#capture-back').addEventListener('click', goBackFromCapture);
     $('#capture-form').addEventListener('submit', handleCaptureSubmit);
 
     $('#capture-firstname').addEventListener('input', function (e) {
@@ -1064,10 +975,28 @@
     $('#capture-email').addEventListener('input', function (e) {
       if (isValidEmail(e.target.value.trim())) setFieldError('field-email', false);
     });
+    $('#capture-consent').addEventListener('change', function (e) {
+      if (e.target.checked) setFieldError('field-consent', false);
+    });
 
-    renderQuadrantInto('hero-quadrant-preview', null);
     renderQuadrantInto('states-quadrant-teaser', null);
   });
+
+  /* Exposed for automated testing only (scoring logic verification). */
+  window.__quizTest = { computeResult: function (answers) {
+    var E = 0, F = 0, zeros = 0;
+    answers.forEach(function (a) {
+      if (a.axis === 'E') E += a.score; else F += a.score;
+      if (a.score === 0) zeros++;
+    });
+    var result;
+    if (E >= 18 && F >= 18 && zeros === 0) result = 'edge';
+    else if (E >= 14 && F >= 14) result = (F <= E) ? 'frantic' : 'blocked';
+    else if (E >= 14 && F < 14) result = 'frantic';
+    else if (F >= 14 && E < 14) result = 'blocked';
+    else result = 'fog';
+    return { E: E, F: F, zeros: zeros, state: result };
+  } };
 })();
 </script>
 </body>
